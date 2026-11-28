@@ -1,3 +1,5 @@
 /site
 docs/setup
 .cache
+.venv/
+__pycache__/

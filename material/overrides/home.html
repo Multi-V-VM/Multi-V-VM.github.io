@@ -1,318 +1,119 @@
 {% extends "main.html" %}
-
-<!-- Render hero under tabs -->
-{% block tabs %}
-{{ super() }}
-<style>
-    /* Styles */
-
-    body,
-    html {
-        margin: 0;
-        padding: 0;
-        font-family: 'Arial', sans-serif;
-        background: #f7f7f7;
-    }
-
-
-    /* Base styles for the content */
-    .section {
-        max-width: 800px;
-        margin: 0 auto 50px;
-        padding: 50px 20px;
-        background: #ffffff;
-        border-radius: 8px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    }
-
-    /* Typography enhancements for a modern look */
-    .section h2 {
-        font-size: 3em;
-        color: #333;
-        font-weight: 600;
-        margin-bottom: 1em;
-        text-align: center;
-    }
-
-    .section p {
-        font-size: 2em;
-        color: #666;
-        margin-bottom: 2em;
-        text-align: center;
-    }
-
-    /* Link styles for a cleaner look */
-    .section a {
-        color: #004d7a;
-        text-decoration: none;
-        /* No underline for a cleaner look */
-        font-weight: 500;
-        margin-right: 15px;
-        /* Space out inline links */
-        transition: color 0.3s ease;
-    }
-
-    .section a:hover {
-        color: #002951;
-        /* Darken color on hover for interaction feedback */
-        text-decoration: underline;
-        /* Underline on hover for accessibility */
-    }
-
-    .hero {
-        background: url('https://raw.githubusercontent.com/Multi-V-VM/Multi-V-VM.github.io/main/material/background.jpg') no-repeat center center;
-        background-size: cover;
-        padding: 100px 0;
-        color: #fff;
-        text-align: center;
-        position: relative;
-        z-index: 1;
-    }
-
-    .hero:before {
-        content: '';
-        position: absolute;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        background: rgba(0, 0, 0, 0.5);
-        z-index: -1;
-    }
-
-    .hero h1 {
-        font-size: 4em;
-        font-weight: 700;
-        margin: 0 0 20px;
-    }
-
-    .hero p {
-        font-size: 2em;
-        max-width: 800px;
-        margin: 0 auto;
-    }
-
-    .github-button {
-        display: inline-block;
-        padding: 10px 20px;
-        margin-top: 20px;
-        background-color: #333; /* GitHub's dark gray */
-        color: white;
-        text-decoration: none;
-        font-weight: bold;
-        border-radius: 5px;
-        transition: background-color 0.3s;
-    }
-
-    .github-button:hover,
-    .github-button:focus {
-    background-color: #2c2f33; /* Slightly lighter gray for hover effect */
-    color: #ffffff;
-    text-decoration: none;
-    }
-
-    .projects,
-    .learn-more,
-    .featured {
-        padding: 50px 20px;
-        text-align: center;
-    }
-
-    .card {
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        background: #fff;
-        border-radius: 8px;
-        padding: 30px;
-        margin: 20px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        float: left;
-        width: calc(33.333% - 40px);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-    }
-
-    .card h3 {
-        color: #004d7a;
-        font-size: 1.5em;
-        margin-bottom: 15px;
-    }
-
-    .card p {
-        font-size: 1.25em;
-        line-height: 1.6;
-        color: #555;
-    }
-
-    .card a {
-        background: none;
-        /* 移除背景色 */
-        color: #004d7a;
-        /* 设置文字颜色 */
-        padding: 8px 16px;
-        /* 根据需要调整内边距来更改按钮大小 */
-        border: 2px solid #004d7a;
-        /* 添加边框 */
-        border-radius: 50px;
-        /* 保持圆角 */
-        transition: background-color 0.3s ease, color 0.3s ease;
-        /* 添加颜色变化的过渡效果 */
-    }
-
-    .card a:hover {
-        background-color: #004d7a;
-        /* 悬停时的背景色 */
-        color: #fff;
-        /* 悬停时的文字颜色 */
-    }
-
-    @media (max-width: 1024px) {
-        .card {
-            width: calc(50% - 40px);
-        }
-    }
-
-    @media (max-width: 768px) {
-        .card {
-            width: calc(100% - 40px);
-        }
-    }
-
-    .learn-more {
-        /* Use flexbox to align items and manage spacing */
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
-    }
-
-    .featured {
-        clear: both;
-        /* Clear floated elements */
-        padding-top: 20px;
-    }
-
-    .featured ul {
-        padding-left: 0;
-        list-style: none;
-        /* Remove bullet points */
-    }
-
-    .featured li {
-        padding-bottom: 10px;
-        /* Add padding below each list item */
-        margin-bottom: 10px;
-        /* Add margin below each list item */
-        border-bottom: 1px solid #eaeaea;
-        /* Add a separator */
-    }
-
-    .featured li:last-child {
-        border-bottom: none;
-        /* No border for the last item */
-    }
-
-    .section.featured a {
-        color: #007bff;
-        text-decoration: none;
-        font-weight: 500;
-        transition: color 0.3s ease-in-out;
-        font-size: 18px;
-        width: 800px;
-    }
-
-    .section.featured a:hover {
-        color: #0056b3;
-    }
-
-    .section.featured span {
-        color: #6c757d;
-        display: block;
-        font-size: 14px;
-        margin-top: 5px;
-    }
-
-    @media (max-width: 768px) {
-        .section.featured h2 {
-            font-size: 20px;
-        }
-
-        .section.featured a {
-            font-size: 16px;
-        }
-
-        .section.featured span {
-            font-size: 14px;
-        }
-
-        .learn-more a {
-            padding: 10px 15px;
-            /* Reduce padding on mobile */
-            margin: 10px 5px;
-            /* Reduce margin on mobile */
-            min-width: auto;
-            /* Allow buttons to shrink on small screens */
-            font-size: 14px;
-            /* Reduce font size on mobile */
-        }
-
-        .featured li {
-            padding-bottom: 15px;
-            /* Increase padding for touch targets on mobile */
-        }
-
-    }
-
-    .footer {
-        background: #333;
-        color: white;
-        padding: 20px;
-        text-align: center;
-    }
-</style>
-
-<div class="hero">
-    <h1>Welcome to Multi-V-VM lab!</h1>
-    <p>Unlock the full potential of Wasm docker with live migration</p>
-    <a href="https://github.com/Multi-V-VM" class="github-button">View on GitHub</a>
-</div>
-
-<div class="section projects">
-    <h2>Open source Projects</h2>
-    <p>Our suite of projects addresses key challenges in Wasm and WASI development, from runtime performance to ease of use.</p>
-    <div class="card-container">
-        <!-- Individual cards for each project -->
-        <div class="card">
-            <h3>DoubleJIT-VM</h3>
-            <p></p>
-            <a href="https://github.com/Multi-V-VM/DoubleJIT-VM">Learn More</a>
-        </div>
-        <div class="card">
-            <h3>Multi-V-VM</h3>
-            <p></p>
-            <a href="https://github.com/Multi-V-VM/MVVM">Learn More</a>
-        </div>
+{% from "partials/mv-icons.html" import icon %}
+{% block styles %}{{ super() }}<link rel="stylesheet" href="{{ 'assets/stylesheets/home.css' | url }}">{% endblock %}
+{% block header %}
+<header class="mv-header" data-md-component="header"><nav class="mv-nav mv-wrap" aria-label="Main navigation">
+  <a class="mv-brand" href="{{ '.' | url }}" aria-label="Multi-V-VM home"><img src="{{ 'assets/logo.png' | url }}" alt="" width="32" height="32"><span>Multi-V-VM<span class="mv-brand-dot">.</span></span></a>
+  <button class="mv-menu-toggle" type="button" aria-expanded="false" aria-controls="mv-menu" hidden>{{ icon('menu') }}<span>Menu</span></button>
+  <div class="mv-menu" id="mv-menu"><a href="#why-mvvm">Overview</a><a href="#architecture">Architecture</a><a href="#projects">Projects</a><a href="{{ 'getting-started/' | url }}">Documentation {{ icon('arrow-up-right') }}</a><a class="mv-nav-github" href="https://github.com/Multi-V-VM/MVVM">{{ icon('github') }} GitHub</a></div>
+</nav></header>
+{% endblock %}
+{% block tabs %}{% endblock %}
+{% block site_nav %}{% endblock %}
+{% block container %}
+<div class="mv-home" id="main-content" data-md-component="content">
+  <section class="mv-hero mv-wrap" aria-labelledby="hero-title">
+    <div class="mv-hero-copy">
+      <div class="mv-eyebrow"><span class="mv-status-dot"></span> OPEN SOURCE · WEBASSEMBLY RESEARCH</div>
+      <h1 id="hero-title">Your workload.<br><span>Anywhere.</span></h1>
+      <p class="mv-lead">Move execution, not just code.</p>
+      <p class="mv-hero-description">A WebAssembly runtime for live migration across heterogeneous hosts. Take your application's state from edge to cloud—and pick up where it left off.</p>
+      <div class="mv-actions"><a class="mv-button mv-button-primary" href="{{ 'getting-started/' | url }}">Get started {{ icon('arrow-right') }}</a><a class="mv-text-link" href="#architecture">Explore the architecture {{ icon('arrow-down') }}</a></div>
+      <div class="mv-hero-note"><span class="mv-small-mark">W</span> Built on WebAssembly. Designed for movement.</div>
     </div>
-</div>
+    <div class="mv-migration" aria-label="Illustration of application state moving from an ARM edge device to an x86 cloud server">
+      <div class="mv-diagram-top"><span>{{ icon('network') }} EXECUTION WITHOUT BOUNDARIES</span><span class="mv-diagram-tag">MVVM</span></div>
+      <div class="mv-device mv-device-source">
+        <div class="mv-device-heading">{{ icon('laptop') }}<div><strong>Edge device</strong><span>ARM64 · LOCAL</span></div><span class="mv-device-state">SOURCE</span></div>
+        <div class="mv-workload"><span class="mv-status-dot"></span><code>agent.wasm</code><span>running</span></div>
+        <div class="mv-memory"><span>memory</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="mv-transfer"><span class="mv-transfer-line"></span><span class="mv-transfer-label">{{ icon('layers') }} state, in motion {{ icon('arrow-down') }}</span></div>
+      <div class="mv-device mv-device-target">
+        <div class="mv-device-heading">{{ icon('server') }}<div><strong>Cloud server</strong><span>x86_64 · REMOTE</span></div><span class="mv-device-state">TARGET</span></div>
+        <div class="mv-workload"><span class="mv-status-dot"></span><code>agent.wasm</code><span>resumed</span></div>
+        <div class="mv-state-pills"><span>{{ icon('check') }} Memory</span><span>{{ icon('check') }} Stack</span><span>{{ icon('check') }} WASI context</span></div>
+      </div>
+      <div class="mv-diagram-bottom"><span>01 / CHECKPOINT</span><span>02 / TRANSFER</span><span>03 / RESUME</span></div>
+      <span class="mv-diagram-caption">Migration concept · schematic</span>
+    </div>
+  </section>
+  <div class="mv-foundations"><div class="mv-wrap mv-foundations-inner"><span>A portable foundation</span><strong>WebAssembly</strong><span class="mv-foundation-divider">/</span><strong>WASI</strong><span class="mv-foundation-divider">/</span><strong>WAMR</strong><span class="mv-foundations-end">From one machine to the next. With context.</span></div></div>
+  <section class="mv-section mv-wrap" id="why-mvvm" aria-labelledby="why-title">
+    <div class="mv-section-heading"><div><span class="mv-eyebrow">01 / THE IDEA</span><h2 id="why-title">Software shouldn't be<br>tied to one machine.</h2></div><p>Applications have state. Infrastructure changes.<br>MVVM connects the two with portable execution.</p></div>
+    <div class="mv-features">
+      <article><span class="mv-feature-icon">{{ icon('move') }}</span><h3>Keep your progress.</h3><p>Capture linear memory, stack frames, and runtime context at a checkpoint. Restore execution without starting the workload over.</p><a class="mv-text-link" href="{{ 'architecture/' | url }}#checkpoint-and-restore">Explore state migration {{ icon('arrow-right') }}</a></article>
+      <article><span class="mv-feature-icon">{{ icon('network') }}</span><h3>Cross the hardware divide.</h3><p>Use WebAssembly as a common execution layer across different host architectures, with host-specific ahead-of-time compilation.</p><a class="mv-text-link" href="{{ 'architecture/' | url }}#a-portable-execution-layer">Understand portability {{ icon('arrow-right') }}</a></article>
+      <article><span class="mv-feature-icon">{{ icon('layers') }}</span><h3>Give agents room to move.</h3><p>Explore stateful AI workflows that checkpoint, branch, and move between local resources and cloud capacity.</p><a class="mv-text-link" href="{{ 'architecture/' | url }}#agent-workflows">Discover the use cases {{ icon('arrow-right') }}</a></article>
+    </div>
+  </section>
+  <section class="mv-architecture" id="architecture" aria-labelledby="architecture-title"><div class="mv-wrap mv-architecture-grid">
+    <div><span class="mv-eyebrow">02 / UNDER THE HOOD</span><h2 id="architecture-title">New host.<br>Same execution.</h2><p class="mv-section-intro">A checkpoint becomes the bridge between where your application is and where it needs to go.</p>
+      <div class="mv-steps" aria-label="Migration walkthrough">
+        <button type="button" class="mv-step is-active" data-step="0" aria-pressed="true"><span>01</span><span><strong>Checkpoint</strong><small>Capture the application's execution state.</small></span>{{ icon('arrow-right') }}</button>
+        <button type="button" class="mv-step" data-step="1" aria-pressed="false"><span>02</span><span><strong>Transfer</strong><small>Move the serialized state to the next host.</small></span>{{ icon('arrow-right') }}</button>
+        <button type="button" class="mv-step" data-step="2" aria-pressed="false"><span>03</span><span><strong>Resume</strong><small>Rebuild the context and continue execution.</small></span>{{ icon('arrow-right') }}</button>
+      </div><a class="mv-text-link" href="{{ 'architecture/' | url }}">Read the architecture guide {{ icon('arrow-up-right') }}</a>
+    </div>
+    <div class="mv-state-view" data-migration-stage="0">
+      <div class="mv-state-view-header"><span>{{ icon('layers') }} PORTABLE EXECUTION STATE</span><span class="mv-status-dot"></span></div>
+      <div class="mv-stack">
+        <div class="mv-stack-layer"><span>01</span><div><strong>Application</strong><small>WebAssembly module</small></div>{{ icon('code') }}</div>
+        <div class="mv-stack-layer"><span>02</span><div><strong>Execution context</strong><small>Stack frames + linear memory</small></div>{{ icon('layers') }}</div>
+        <div class="mv-stack-layer"><span>03</span><div><strong>System interface</strong><small>WASI context + operation log</small></div>{{ icon('terminal') }}</div>
+        <div class="mv-stack-layer mv-stack-runtime"><span>04</span><div><strong>MVVM runtime</strong><small>WAMR + migration control</small></div>{{ icon('cpu') }}</div>
+      </div>
+      <div class="mv-stage-caption" aria-live="polite" aria-atomic="true"><span id="mv-stage-label">01 / CHECKPOINT</span><p id="mv-stage-description">Pause at a stable point and serialize the state needed to continue.</p></div>
+      <div class="mv-state-hosts"><span id="mv-source-host" class="is-active">SOURCE HOST</span><span class="mv-host-connector">{{ icon('arrow-right') }}</span><span id="mv-target-host">TARGET HOST</span></div>
+      <p class="mv-schematic-note">Interactive architecture walkthrough · no runtime connection</p>
+    </div>
+  </div></section>
+  <section class="mv-section mv-wrap" id="projects" aria-labelledby="projects-title">
+    <div class="mv-section-heading"><div><span class="mv-eyebrow">03 / OPEN BY DESIGN</span><h2 id="projects-title">Explore the building blocks.</h2></div><a class="mv-text-link" href="https://github.com/Multi-V-VM">All repositories {{ icon('arrow-up-right') }}</a></div>
+    <div class="mv-projects">
+      <a class="mv-project mv-project-primary" href="https://github.com/Multi-V-VM/MVVM"><div class="mv-project-top"><span class="mv-project-symbol">{{ icon('move') }}</span><span class="mv-project-tag">CORE RUNTIME</span>{{ icon('arrow-up-right') }}</div><h3>Multi-V-VM</h3><p>The runtime behind portable execution. Explore checkpointing, restoration, and migration across heterogeneous hosts.</p><div class="mv-project-meta"><span><i></i> C++</span><span>Explore the source {{ icon('arrow-right') }}</span></div></a>
+      <a class="mv-project" href="https://github.com/Multi-V-VM/DoubleJIT-VM"><div class="mv-project-top"><span class="mv-project-symbol">{{ icon('code') }}</span><span class="mv-project-tag">RELATED PROJECT</span>{{ icon('arrow-up-right') }}</div><h3>DoubleJIT-VM</h3><p>Explore the companion project in the Multi-V-VM ecosystem. Find its implementation and project documentation on GitHub.</p><div class="mv-project-meta"><span>{{ icon('github') }} Open source</span><span>View repository {{ icon('arrow-right') }}</span></div></a>
+    </div>
+  </section>
+  <section class="mv-quickstart mv-wrap" id="quickstart" aria-labelledby="quickstart-title">
+    <div class="mv-quickstart-copy"><span class="mv-eyebrow">04 / MAKE YOUR FIRST MOVE</span><h2 id="quickstart-title">From source<br>to a fresh start.</h2><p>Get the code, prepare your runtime, and try the checkpoint-and-restore workflow.</p><a class="mv-button mv-button-primary" href="{{ 'getting-started/' | url }}">Follow the quickstart {{ icon('arrow-right') }}</a><p class="mv-quickstart-note">Checkpoint examples require a built MVVM runtime, the project's <code>wamrc</code>, and a WASI module.</p></div>
+    <div class="mv-terminal no-copy">
+      <div class="mv-terminal-header"><span class="mv-terminal-dots"><i></i><i></i><i></i></span><span>your next experiment</span><span>bash</span></div>
+      <div class="mv-code-tabs" role="tablist" aria-label="Quickstart commands">
+        <button id="tab-source" type="button" role="tab" aria-selected="true" aria-controls="panel-source" data-code-tab="source">01 Get the source</button>
+        <button id="tab-checkpoint" type="button" role="tab" aria-selected="false" aria-controls="panel-checkpoint" tabindex="-1" data-code-tab="checkpoint">02 Checkpoint</button>
+        <button id="tab-restore" type="button" role="tab" aria-selected="false" aria-controls="panel-restore" tabindex="-1" data-code-tab="restore">03 Restore</button>
+      </div>
+      <div class="mv-code-body"><button class="mv-copy" type="button" aria-label="Copy visible command" hidden>{{ icon('copy') }}<span>Copy</span></button>
+        <div role="tabpanel" id="panel-source" aria-labelledby="tab-source" tabindex="0"><pre><code><span class="mv-code-comment"># Clone the runtime and its submodules</span>
+git clone --recurse-submodules \
+  https://github.com/Multi-V-VM/MVVM.git
+cd MVVM
 
-<div class="section featured">
-    <h2>Use Cases</h2>
-    <p>Cursor Wasm AI IDE heterogeneous deployment</p>
-    <p>Fork your AI agent everywhere</p>
-    <p>Smartly offload your LLM application to the cloud</p>
-</div>
+<span class="mv-code-comment"># Next: prepare the build toolchain</span>
+<span class="mv-code-comment"># Follow the quickstart for prerequisites.</span></code></pre></div>
+        <div role="tabpanel" id="panel-checkpoint" aria-labelledby="tab-checkpoint" tabindex="0" hidden><pre><code><span class="mv-code-comment"># Compile a WASI module with MVVM's wamrc</span>
+wamrc --opt-level=3 --disable-aux-stack-check \
+  --enable-counter-loop-checkpoint \
+  -o app.aot app.wasm
 
+<span class="mv-code-comment"># Checkpoint at an instrumented counter</span>
+./MVVM_checkpoint -t app.aot -c 100000</code></pre></div>
+        <div role="tabpanel" id="panel-restore" aria-labelledby="tab-restore" tabindex="0" hidden><pre><code><span class="mv-code-comment"># Keep app.bin beside the matching module</span>
+<span class="mv-code-comment"># Restore the saved execution state</span>
+./MVVM_restore -t app.aot
+
+<span class="mv-code-comment"># A different host needs a compatible runtime</span>
+<span class="mv-code-comment"># and an AOT module compiled for that host.</span></code></pre></div>
+      </div>
+      <div class="mv-terminal-footer"><span>{{ icon('terminal') }} A local checkpoint-and-restore example</span><span id="mv-copy-status" role="status" aria-live="polite"></span></div>
+      <noscript><p class="mv-noscript">All commands are available in the <a href="{{ 'getting-started/' | url }}">quickstart guide</a>.</p></noscript>
+    </div>
+  </section>
+  <section class="mv-research mv-wrap" aria-labelledby="research-title"><span class="mv-eyebrow">BUILT IN THE OPEN</span><h2 id="research-title">Explore the ideas. Build what comes next.</h2><p>Start with the code, read the research behind heterogeneous live migration, or bring a question to the project.</p><div class="mv-actions"><a class="mv-text-link" href="{{ 'research/' | url }}">Research &amp; citation {{ icon('arrow-up-right') }}</a><a class="mv-text-link" href="https://github.com/Multi-V-VM/MVVM/issues">Join the discussion {{ icon('arrow-up-right') }}</a></div></section>
+</div>
 {% endblock %}
-
-<!-- Content -->
-{% block content %}{% endblock %}
-
-<!-- Application footer -->
 {% block footer %}
-{{ super() }}
+<footer class="mv-footer"><div class="mv-wrap mv-footer-inner"><a class="mv-brand" href="{{ '.' | url }}"><img src="{{ 'assets/logo.png' | url }}" alt="" width="26" height="26"><span>Multi-V-VM.</span></a><span>Portable execution. Open possibilities.</span><div><a href="{{ 'getting-started/' | url }}">Docs</a><a href="https://github.com/Multi-V-VM">GitHub</a><a href="mailto:victoryang00@ucsc.edu">Contact</a></div></div></footer>
 {% endblock %}
+{% block scripts %}{{ super() }}<script src="{{ 'assets/javascripts/home.js' | url }}" defer></script>{% endblock %}

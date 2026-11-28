@@ -3,22 +3,24 @@ repo_url: https://github.com/Multi-V-VM
 site_url: https://Multi-V-VM.github.io
 repo_name: Multi-V-VM
 copyright: Copyright (c) 2024 Multi-V-VM org.
-site_description: 'Multi-V-VM: Migration based on WebAssembly'
+site_description: 'Portable execution with WebAssembly. Explore MVVM live migration, checkpointing, and restoration across heterogeneous hosts.'
 remote_branch: docs
 edit_uri: "https://github.com/Multi-V-VM/Multi-V-VM.github.io"
 theme:
   name: material
+  language: en
+  font: false
   logo: assets/logo.png
   favicon: assets/logo.png
   custom_dir: material/overrides
   palette:
     - scheme: default
-      primary: white
+      primary: custom
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - scheme: slate
-      primary: black
+      primary: custom
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
@@ -28,13 +30,16 @@ theme:
     - navigation.indexes
     - navigation.expand
     - navigation.sections
-    - header.autohide
+    - navigation.top
+    - content.code.copy
 nav:
-  - Home:
-      - index.md
+  - Home: index.md
+  - Get started: getting-started/index.md
+  - Architecture: architecture/index.md
+  - Research: research/index.md
 
-  - Architecture:
-    - architecture/index.md
+extra_css:
+  - assets/stylesheets/docs.css
 
 markdown_extensions:
   - pymdownx.inlinehilite
@@ -65,6 +70,4 @@ extra:
       link: mailto:victoryang00@ucsc.edu
   generator: false
 plugins:
-  - social
   - search
-  - tags

@@ -1,0 +1,8 @@
+:root { --md-text-font: "Inter", "Segoe UI", Arial, sans-serif; --md-code-font: ui-monospace, SFMono-Regular, Consolas, monospace; }
+[data-md-color-scheme="default"] { --md-primary-fg-color: #244d3e; --md-primary-bg-color: #ffffff; --md-accent-fg-color: #23835b; --md-default-bg-color: #f8f9f5; --md-typeset-a-color: #1d7250; }
+[data-md-color-scheme="slate"] { --md-primary-fg-color: #1a342a; --md-accent-fg-color: #a0d28d; --md-typeset-a-color: #a0d28d; }
+.md-header__button.md-logo img { background: #f8f9f5; border-radius: 3px; padding: 2px; }
+.md-typeset h1, .md-typeset h2 { font-weight: 550; letter-spacing: -.04em; }
+.md-typeset h1 { color: var(--md-default-fg-color); }
+.md-typeset pre > code { border-radius: 5px; }
+.md-typeset .architecture-figure { background: #fff; padding: 20px; border: 1px solid #dbe3d5; border-radius: 7px; }

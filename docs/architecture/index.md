@@ -1,24 +1,75 @@
 ---
-weight: 3
-bookCollapseSection: false
-title: "Project architecture"
+title: Architecture
+description: How MVVM captures application state and restores execution across heterogeneous hosts.
 ---
 
-*Any problem in computer science can be solved with another level of indirection.  -Butler Lampson*
+# New host. Same execution.
 
-Modern AI agents have evolved from simple text generators into fully interactive agents capable of producing, executing, and code generation, consist of both LLM and controlling software. This shift enables richer, more exploratory workflows—such as forking execution paths, rolling back to previous states, and dynamically adjusting resource allocations—yet makes deployment and management challenging. Our proposed AI agent-based container framework unifies cloud and edge resources into a single, adaptive environment for stateful LLM workloads. Instead of statically choosing between local or remote infrastructures, the system dynamically configures the best combination of models, hardware, and execution strategies. This approach optimizes for latency, cost, privacy, and performance simultaneously. Key innovations include seamless state management, allowing LLM applications to fork new tasks at predefined checkpoints, roll back to earlier reasoning stages, and quickly adapt to evolving constraints. Users can start a conversation or code analysis locally for privacy and then offload to a cloud accelerator for more complex computations—automatically, without service interruption. Evaluations on use cases like software development guidance, podcast generation, and survey paper drafting show our framework reduces latency tenfold, improves cost efficiency by 1.39x, and preserves privacy. Ultimately, our solution makes LLM deployments more flexible, context-aware, and resource-efficient.
+MVVM (Migratable Velocity Virtual Machine) builds on the WebAssembly Micro Runtime, or WAMR, to checkpoint and restore stateful workloads. Its central idea is to represent execution state independently of the source machine so that a compatible runtime can reconstruct it elsewhere.
 
-<img width="683" alt="image" src="https://github.com/user-attachments/assets/ff94f01d-c1f0-4f7e-88ab-46dfdf35e31f" />
+## A portable execution layer
 
-Despite their immense potential, current LLM agents face significant hurdles in deployment due to rigid hardware and infrastructure constraints shown in Figure 2. To address these limitations, our approach prioritizes three core requirements:
+WebAssembly provides a common module format; WASI supplies the system interface. MVVM's modified compiler and runtime add the instrumentation and state handling needed for migration.
 
-1. Cascade Attention (Forking): By supporting dynamic branching of attention mechanisms, we enable flexible scaling and forking of inference pathways to tackle diverse application needs.
-2. Context Parallelism (Scheduling): Through partitioning computations into smaller contexts, workloads can be efficiently distributed across heterogeneous hosts—both within and across data centers—without compromising performance.
-3. Cyber Foraging (Edge-Cloud Collaboration): Intelligent offloading and provisioning empower agents to exploit available resources on edge devices or cloud servers, thereby reducing latency and cost.
+| Layer | Role in the system |
+| --- | --- |
+| Application | A WebAssembly module containing the workload's logic. |
+| Execution context | Linear memory, stack frames, and the state needed to resume execution. |
+| System interface | WASI context and operation handling for resources outside the module. |
+| Runtime | WAMR execution with MVVM checkpoint and migration control. |
+| Host | The CPU architecture, operating system, and available accelerators. |
 
-A key insight underlying this framework is the complete decoupling of the system state and accelerator state from the application logic, akin to “prefill decoding” techniques. Conventional application-level checkpointing and scheduling provide only partial solutions, as they lack transparency and cannot seamlessly migrate workloads to heterogeneous environments—including mobile devices. By preserving all necessary states within a self-contained environment, our containerization strategy fosters substantial innovation in areas like scheduling, resource allocation, and external function invocation.
+The portable module and the compiled executable are different artifacts. An ahead-of-time (AOT) binary targets a host architecture. Moving between architectures requires compatible AOT builds of the same module and compatible runtime configurations on both hosts.
 
-<img width="711" alt="image" src="https://github.com/user-attachments/assets/81a664cd-b1e5-4e5c-9f56-bbcc061c8c78" />
+## Checkpoint and restore
 
+### 1. Capture a stable execution point
 
-Moreover, our performance evaluations emphasize the handling of external function calls—a crucial feature in many AI-agent applications. By embedding tools such as code editors (e.g., Cursor, Sonnet 3.7 + Clangd) within each container, we can transparently manage both function call overhead and resource footprints. This comprehensive approach, which we refer to as “Jump your AI agent everywhere,” significantly simplifies the deployment and scaling of LLM-based applications to any computing environment.
+The modified `wamrc` compiler inserts checkpoint instrumentation. The runtime can stop at an instrumented execution counter or function checkpoint and capture the state needed for restoration.
+
+Pointers into linear memory are represented as offsets so that the target can reconstruct them without depending on the source process's addresses.
+
+### 2. Transfer the serialized state
+
+MVVM serializes execution environments, module state, and associated runtime context. The checkpoint tool supports a local file path and network offload options; additional transports depend on the selected build configuration.
+
+In the local-file workflow, a target named `app.aot` writes its checkpoint to `app.bin`. The restore tool locates that file from the target module's basename.
+
+### 3. Rebuild and resume
+
+The target instantiates the matching module, restores memory and execution environments, reconstructs the required system context, and resumes from the saved stack. WASI operations need explicit recovery handling because their state may live outside WebAssembly memory.
+
+See the [quickstart](../getting-started/index.md) for a local checkpoint-and-restore example.
+
+## Edge-to-cloud architecture
+
+![MVVM architecture: a source host captures WebAssembly execution state, transfers it through a gateway, and a target host recreates memory, WASI state, and stack frames.](../assets/images/architecture.png){ .architecture-figure loading=lazy }
+
+The project architecture combines a WebAssembly runtime, migration control, and a gateway for external communication. The diagram also presents the hardware-assisted isolation and enclave components of the broader research design. Availability depends on the host, runtime build, and accelerator backend.
+
+## Agent workflows
+
+Stateful AI applications combine model execution with tools, application logic, and external resources. Preserving this context creates several directions for exploration:
+
+- **Checkpoint and branch:** explore multiple execution paths from a saved state.
+- **Adaptive placement:** move work between local and remote resources as capacity and latency requirements change.
+- **Edge-cloud collaboration:** retain sensitive work locally while exploring offload for other computation.
+- **Recovery:** restore a saved workspace when an execution path needs to be revisited.
+
+These workflows motivate the project; their behavior and performance depend on the workload and enabled components. The website's interactive diagrams illustrate the architecture rather than run a connected MVVM instance.
+
+## Working with external state
+
+A migration plan must account for more than the module's memory:
+
+- Make required files and directories available on the destination.
+- Match runtime features and module builds between hosts.
+- Configure networking and the gateway when the workload uses sockets.
+- Check the relevant backend documentation before migrating accelerator workloads.
+
+## Explore the implementation
+
+- [Runtime and migration source](https://github.com/Multi-V-VM/MVVM/tree/main/src)
+- [Modified WebAssembly Micro Runtime](https://github.com/Multi-V-VM/wasm-micro-runtime)
+- [Project documentation](https://github.com/Multi-V-VM/MVVM/tree/main/doc)
+- [Research and citation](../research/index.md)
