@@ -1,0 +1,236 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Move execution, not just code. Discover MVVM, a WebAssembly runtime for live migration across heterogeneous hosts.">
+      
+      
+      
+        <link rel="canonical" href="https://Multi-V-VM.github.io/">
+      
+      
+      
+        <link rel="next" href="getting-started/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Portable execution with WebAssembly - Multi-V-VM</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    <link rel="stylesheet" href="assets/stylesheets/home.css">
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/docs.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#hero-title" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+<header class="mv-header" data-md-component="header"><nav class="mv-nav mv-wrap" aria-label="Main navigation">
+  <a class="mv-brand" href="." aria-label="Multi-V-VM home"><img src="assets/logo.png" alt="" width="32" height="32"><span>Multi-V-VM<span class="mv-brand-dot">.</span></span></a>
+  <button class="mv-menu-toggle" type="button" aria-expanded="false" aria-controls="mv-menu" hidden><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
+  <div class="mv-menu" id="mv-menu"><a href="#why-mvvm">Overview</a><a href="#architecture">Architecture</a><a href="#projects">Projects</a><a href="getting-started/">Documentation <svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="mv-nav-github" href="https://github.com/Multi-V-VM/MVVM"><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7M15 22v-3.4c0-1 .1-1.4-.5-2 3.3-.4 6.7-1.6 6.7-7.2a5.6 5.6 0 0 0-1.5-3.9 5.2 5.2 0 0 0-.1-3.8S18.4 1.3 15.5 3a13.4 13.4 0 0 0-7 0C5.6 1.3 4.4 1.7 4.4 1.7a5.2 5.2 0 0 0-.1 3.8 5.6 5.6 0 0 0-1.5 3.9c0 5.6 3.4 6.8 6.7 7.2-.6.6-.6 1.2-.5 2V22"/></svg> GitHub</a></div>
+</nav></header>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+          
+<div class="mv-home" id="main-content" data-md-component="content">
+  <section class="mv-hero mv-wrap" aria-labelledby="hero-title">
+    <div class="mv-hero-copy">
+      <div class="mv-eyebrow"><span class="mv-status-dot"></span> OPEN SOURCE · WEBASSEMBLY RESEARCH</div>
+      <h1 id="hero-title">Your workload.<br><span>Anywhere.</span></h1>
+      <p class="mv-lead">Move execution, not just code.</p>
+      <p class="mv-hero-description">A WebAssembly runtime for live migration across heterogeneous hosts. Take your application's state from edge to cloud—and pick up where it left off.</p>
+      <div class="mv-actions"><a class="mv-button mv-button-primary" href="getting-started/">Get started <svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="mv-text-link" href="#architecture">Explore the architecture <svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div>
+      <div class="mv-hero-note"><span class="mv-small-mark">W</span> Built on WebAssembly. Designed for movement.</div>
+    </div>
+    <div class="mv-migration" aria-label="Illustration of application state moving from an ARM edge device to an x86 cloud server">
+      <div class="mv-diagram-top"><span><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg> EXECUTION WITHOUT BOUNDARIES</span><span class="mv-diagram-tag">MVVM</span></div>
+      <div class="mv-device mv-device-source">
+        <div class="mv-device-heading"><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="12" rx="2"/><path d="m5 16-3 4h20l-3-4M10 8h4"/></svg><div><strong>Edge device</strong><span>ARM64 · LOCAL</span></div><span class="mv-device-state">SOURCE</span></div>
+        <div class="mv-workload"><span class="mv-status-dot"></span><code>agent.wasm</code><span>running</span></div>
+        <div class="mv-memory"><span>memory</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="mv-transfer"><span class="mv-transfer-line"></span><span class="mv-transfer-label"><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg> state, in motion <svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></span></div>
+      <div class="mv-device mv-device-target">
+        <div class="mv-device-heading"><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01m4-11h4m-4 11h4"/></svg><div><strong>Cloud server</strong><span>x86_64 · REMOTE</span></div><span class="mv-device-state">TARGET</span></div>
+        <div class="mv-workload"><span class="mv-status-dot"></span><code>agent.wasm</code><span>resumed</span></div>
+        <div class="mv-state-pills"><span><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg> Memory</span><span><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg> Stack</span><span><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg> WASI context</span></div>
+      </div>
+      <div class="mv-diagram-bottom"><span>01 / CHECKPOINT</span><span>02 / TRANSFER</span><span>03 / RESUME</span></div>
+      <span class="mv-diagram-caption">Migration concept · schematic</span>
+    </div>
+  </section>
+  <div class="mv-foundations"><div class="mv-wrap mv-foundations-inner"><span>A portable foundation</span><strong>WebAssembly</strong><span class="mv-foundation-divider">/</span><strong>WASI</strong><span class="mv-foundation-divider">/</span><strong>WAMR</strong><span class="mv-foundations-end">From one machine to the next. With context.</span></div></div>
+  <section class="mv-section mv-wrap" id="why-mvvm" aria-labelledby="why-title">
+    <div class="mv-section-heading"><div><span class="mv-eyebrow">01 / THE IDEA</span><h2 id="why-title">Software shouldn't be<br>tied to one machine.</h2></div><p>Applications have state. Infrastructure changes.<br>MVVM connects the two with portable execution.</p></div>
+    <div class="mv-features">
+      <article><span class="mv-feature-icon"><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h17m-5-5 5 5-5 5M21 17H4m5-5-5 5 5 5"/></svg></span><h3>Keep your progress.</h3><p>Capture linear memory, stack frames, and runtime context at a checkpoint. Restore execution without starting the workload over.</p><a class="mv-text-link" href="architecture/#checkpoint-and-restore">Explore state migration <svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></article>
+      <article><span class="mv-feature-icon"><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg></span><h3>Cross the hardware divide.</h3><p>Use WebAssembly as a common execution layer across different host architectures, with host-specific ahead-of-time compilation.</p><a class="mv-text-link" href="architecture/#a-portable-execution-layer">Understand portability <svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></article>
+      <article><span class="mv-feature-icon"><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg></span><h3>Give agents room to move.</h3><p>Explore stateful AI workflows that checkpoint, branch, and move between local resources and cloud capacity.</p><a class="mv-text-link" href="architecture/#agent-workflows">Discover the use cases <svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></article>
+    </div>
+  </section>
+  <section class="mv-architecture" id="architecture" aria-labelledby="architecture-title"><div class="mv-wrap mv-architecture-grid">
+    <div><span class="mv-eyebrow">02 / UNDER THE HOOD</span><h2 id="architecture-title">New host.<br>Same execution.</h2><p class="mv-section-intro">A checkpoint becomes the bridge between where your application is and where it needs to go.</p>
+      <div class="mv-steps" aria-label="Migration walkthrough">
+        <button type="button" class="mv-step is-active" data-step="0" aria-pressed="true"><span>01</span><span><strong>Checkpoint</strong><small>Capture the application's execution state.</small></span><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        <button type="button" class="mv-step" data-step="1" aria-pressed="false"><span>02</span><span><strong>Transfer</strong><small>Move the serialized state to the next host.</small></span><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        <button type="button" class="mv-step" data-step="2" aria-pressed="false"><span>03</span><span><strong>Resume</strong><small>Rebuild the context and continue execution.</small></span><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      </div><a class="mv-text-link" href="architecture/">Read the architecture guide <svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    </div>
+    <div class="mv-state-view" data-migration-stage="0">
+      <div class="mv-state-view-header"><span><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg> PORTABLE EXECUTION STATE</span><span class="mv-status-dot"></span></div>
+      <div class="mv-stack">
+        <div class="mv-stack-layer"><span>01</span><div><strong>Application</strong><small>WebAssembly module</small></div><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg></div>
+        <div class="mv-stack-layer"><span>02</span><div><strong>Execution context</strong><small>Stack frames + linear memory</small></div><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg></div>
+        <div class="mv-stack-layer"><span>03</span><div><strong>System interface</strong><small>WASI context + operation log</small></div><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg></div>
+        <div class="mv-stack-layer mv-stack-runtime"><span>04</span><div><strong>MVVM runtime</strong><small>WAMR + migration control</small></div><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg></div>
+      </div>
+      <div class="mv-stage-caption" aria-live="polite" aria-atomic="true"><span id="mv-stage-label">01 / CHECKPOINT</span><p id="mv-stage-description">Pause at a stable point and serialize the state needed to continue.</p></div>
+      <div class="mv-state-hosts"><span id="mv-source-host" class="is-active">SOURCE HOST</span><span class="mv-host-connector"><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span><span id="mv-target-host">TARGET HOST</span></div>
+      <p class="mv-schematic-note">Interactive architecture walkthrough · no runtime connection</p>
+    </div>
+  </div></section>
+  <section class="mv-section mv-wrap" id="projects" aria-labelledby="projects-title">
+    <div class="mv-section-heading"><div><span class="mv-eyebrow">03 / OPEN BY DESIGN</span><h2 id="projects-title">Explore the building blocks.</h2></div><a class="mv-text-link" href="https://github.com/Multi-V-VM">All repositories <svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <div class="mv-projects">
+      <a class="mv-project mv-project-primary" href="https://github.com/Multi-V-VM/MVVM"><div class="mv-project-top"><span class="mv-project-symbol"><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h17m-5-5 5 5-5 5M21 17H4m5-5-5 5 5 5"/></svg></span><span class="mv-project-tag">CORE RUNTIME</span><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></div><h3>Multi-V-VM</h3><p>The runtime behind portable execution. Explore checkpointing, restoration, and migration across heterogeneous hosts.</p><div class="mv-project-meta"><span><i></i> C++</span><span>Explore the source <svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div></a>
+      <a class="mv-project" href="https://github.com/Multi-V-VM/DoubleJIT-VM"><div class="mv-project-top"><span class="mv-project-symbol"><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg></span><span class="mv-project-tag">RELATED PROJECT</span><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></div><h3>DoubleJIT-VM</h3><p>Explore the companion project in the Multi-V-VM ecosystem. Find its implementation and project documentation on GitHub.</p><div class="mv-project-meta"><span><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7M15 22v-3.4c0-1 .1-1.4-.5-2 3.3-.4 6.7-1.6 6.7-7.2a5.6 5.6 0 0 0-1.5-3.9 5.2 5.2 0 0 0-.1-3.8S18.4 1.3 15.5 3a13.4 13.4 0 0 0-7 0C5.6 1.3 4.4 1.7 4.4 1.7a5.2 5.2 0 0 0-.1 3.8 5.6 5.6 0 0 0-1.5 3.9c0 5.6 3.4 6.8 6.7 7.2-.6.6-.6 1.2-.5 2V22"/></svg> Open source</span><span>View repository <svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div></a>
+    </div>
+  </section>
+  <section class="mv-quickstart mv-wrap" id="quickstart" aria-labelledby="quickstart-title">
+    <div class="mv-quickstart-copy"><span class="mv-eyebrow">04 / MAKE YOUR FIRST MOVE</span><h2 id="quickstart-title">From source<br>to a fresh start.</h2><p>Get the code, prepare your runtime, and try the checkpoint-and-restore workflow.</p><a class="mv-button mv-button-primary" href="getting-started/">Follow the quickstart <svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><p class="mv-quickstart-note">Checkpoint examples require a built MVVM runtime, the project's <code>wamrc</code>, and a WASI module.</p></div>
+    <div class="mv-terminal no-copy">
+      <div class="mv-terminal-header"><span class="mv-terminal-dots"><i></i><i></i><i></i></span><span>your next experiment</span><span>bash</span></div>
+      <div class="mv-code-tabs" role="tablist" aria-label="Quickstart commands">
+        <button id="tab-source" type="button" role="tab" aria-selected="true" aria-controls="panel-source" data-code-tab="source">01 Get the source</button>
+        <button id="tab-checkpoint" type="button" role="tab" aria-selected="false" aria-controls="panel-checkpoint" tabindex="-1" data-code-tab="checkpoint">02 Checkpoint</button>
+        <button id="tab-restore" type="button" role="tab" aria-selected="false" aria-controls="panel-restore" tabindex="-1" data-code-tab="restore">03 Restore</button>
+      </div>
+      <div class="mv-code-body"><button class="mv-copy" type="button" aria-label="Copy visible command" hidden><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h4"/></svg><span>Copy</span></button>
+        <div role="tabpanel" id="panel-source" aria-labelledby="tab-source" tabindex="0"><pre><code><span class="mv-code-comment"># Clone the runtime and its submodules</span>
+git clone --recurse-submodules \
+  https://github.com/Multi-V-VM/MVVM.git
+cd MVVM
+
+<span class="mv-code-comment"># Next: prepare the build toolchain</span>
+<span class="mv-code-comment"># Follow the quickstart for prerequisites.</span></code></pre></div>
+        <div role="tabpanel" id="panel-checkpoint" aria-labelledby="tab-checkpoint" tabindex="0" hidden><pre><code><span class="mv-code-comment"># Compile a WASI module with MVVM's wamrc</span>
+wamrc --opt-level=3 --disable-aux-stack-check \
+  --enable-counter-loop-checkpoint \
+  -o app.aot app.wasm
+
+<span class="mv-code-comment"># Checkpoint at an instrumented counter</span>
+./MVVM_checkpoint -t app.aot -c 100000</code></pre></div>
+        <div role="tabpanel" id="panel-restore" aria-labelledby="tab-restore" tabindex="0" hidden><pre><code><span class="mv-code-comment"># Keep app.bin beside the matching module</span>
+<span class="mv-code-comment"># Restore the saved execution state</span>
+./MVVM_restore -t app.aot
+
+<span class="mv-code-comment"># A different host needs a compatible runtime</span>
+<span class="mv-code-comment"># and an AOT module compiled for that host.</span></code></pre></div>
+      </div>
+      <div class="mv-terminal-footer"><span><svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg> A local checkpoint-and-restore example</span><span id="mv-copy-status" role="status" aria-live="polite"></span></div>
+      <noscript><p class="mv-noscript">All commands are available in the <a href="getting-started/">quickstart guide</a>.</p></noscript>
+    </div>
+  </section>
+  <section class="mv-research mv-wrap" aria-labelledby="research-title"><span class="mv-eyebrow">BUILT IN THE OPEN</span><h2 id="research-title">Explore the ideas. Build what comes next.</h2><p>Start with the code, read the research behind heterogeneous live migration, or bring a question to the project.</p><div class="mv-actions"><a class="mv-text-link" href="research/">Research &amp; citation <svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="mv-text-link" href="https://github.com/Multi-V-VM/MVVM/issues">Join the discussion <svg class="mv-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></section>
+</div>
+
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+<footer class="mv-footer"><div class="mv-wrap mv-footer-inner"><a class="mv-brand" href="."><img src="assets/logo.png" alt="" width="26" height="26"><span>Multi-V-VM.</span></a><span>Portable execution. Open possibilities.</span><div><a href="getting-started/">Docs</a><a href="https://github.com/Multi-V-VM">GitHub</a><a href="mailto:victoryang00@ucsc.edu">Contact</a></div></div></footer>
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tracking", "navigation.tabs", "navigation.indexes", "navigation.expand", "navigation.sections", "navigation.top", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+<script src="https://cdn.usefathom.com/script.js" data-site="ZLDAHRNN" defer></script>
+<!-- Google tag (gtag.js) --> 
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1YVMXGL0MY"></script> 
+<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-1YVMXGL0MY'); </script>
+
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+<script src="assets/javascripts/home.js" defer></script>
+  </body>
+</html>
